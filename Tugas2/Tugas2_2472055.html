@@ -1,0 +1,120 @@
+<!-- 247205 - Hendika Putra -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>"Quiz - 2472055"</title>
+
+<style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body{
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+            position: relative;
+            padding-top: 120px; 
+        }
+
+        .container{
+            width: 850px;
+            border: 2px solid #1f6f96;
+            padding: 25px;
+            margin: 0 auto;
+        }
+
+        h1{
+            margin-bottom: 20px;
+            font-size: 28px;
+        }
+
+        p{
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+
+        button{
+            padding: 5px 10px;
+            cursor: pointer;
+        }
+
+        #result{
+            margin-top: 25px;
+        }
+
+        #datetime{
+            margin-top: 10px;
+        }
+
+        footer{
+            position: absolute;
+            bottom: 20px;
+            width: 100%;
+            text-align: center;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Quiz Matematika</h1>
+
+        <p>
+            Klik tombol di bawah untuk mulai mengerjakan soal matematika acak.
+            Ketik "exit" atau tekan Cancel untuk berhenti.
+        </p>
+
+        <button onclick="mulaiQuiz()">Mulai Quiz</button>
+
+        <h2 id="result"></h2>
+        <p id="datetime"></p>
+    </div>
+
+    <script>
+        function mulaiQuiz() {
+            const operasi = ["+", "-", "*"];
+            let benar = 0;
+            let total = 0;
+
+            while (true) {
+                let angka1 = Math.floor(Math.random() * 20) + 1;
+                let angka2 = Math.floor(Math.random() * 20) + 1;
+                let op = operasi[Math.floor(Math.random() * operasi.length)];
+                let jawaban;
+
+                if (op === "+") jawaban = angka1 + angka2;
+                else if (op === "-") jawaban = angka1 - angka2;
+                else jawaban = angka1 * angka2;
+
+                let input = prompt(`Berapa hasil dari ${angka1} ${op} ${angka2}?`);
+
+                if (input === null || input.toLowerCase() === "exit") break;
+
+                let jawabanUser = parseFloat(input);
+                total++;
+
+                if (Math.abs(jawabanUser - jawaban) < 0.01) {
+                    alert("Benar!");
+                    benar++;
+                } else {
+                    alert("Salah! Jawaban yang benar adalah " + jawaban);
+                }
+            }
+
+            if (confirm("Apakah ingin menampilkan hasil?")) {
+                document.getElementById("result").textContent =
+                    `Skor Akhir: ${benar} / ${total}`;
+
+                document.getElementById("datetime").textContent =
+                    "Selesai pada: " + new Date().toLocaleString();
+            }
+        }
+    </script>
+</body>
+</html>

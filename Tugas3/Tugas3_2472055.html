@@ -1,0 +1,220 @@
+<!-- 2472055 - Hendika Putra -->
+
+
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GenRGB - 2472055</title>
+    <style>
+
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body{
+            background-color: white;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: 0.5s;
+        }
+
+        .card{
+            width: 450px;
+            background-color: white;
+            padding: 35px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        h1{
+            margin-bottom: 25px;
+            color: #333;
+        }
+
+        .rgb-group{
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .rgb-input{
+            flex: 1;
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px solid #ccc;
+            text-align: center;
+            font-size: 16px;
+        }
+
+        .btn-container{
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        button{
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            color: white;
+            cursor: pointer;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+
+        button:hover{
+            transform: scale(1.03);
+        }
+
+        .btn-submit{
+            color: #000000;
+        }
+
+        .btn-random{
+            color: #000000;
+        }
+
+        .btn-add{
+            color: #000000;
+        }
+
+        .btn-remove{
+            color: #000000;
+        }
+
+        .btn-reset{
+            color: #000000;
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        .display-area{
+            margin-top: 25px;
+            font-size: 20px;
+        }
+
+        #counter{
+            font-size: 40px;
+            margin-top: 10px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .footer{
+            margin-top: 30px;
+            color: #555;
+            font-size: 14px;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>RGB Control Panel</h1>
+        <div class="rgb-group">
+            <input 
+                type="number"
+                id="r"
+                class="rgb-input"
+                placeholder="R"
+                min="0"
+                max="255"
+            >
+            <input 
+                type="number"
+                id="g"
+                class="rgb-input"
+                placeholder="G"
+                min="0"
+                max="255"
+            >
+            <input 
+                type="number"
+                id="b"
+                class="rgb-input"
+                placeholder="B"
+                min="0"
+                max="255"
+            >
+        </div>
+
+        <div class="btn-container">
+            <button class="btn-submit" onclick="terapkanWarna()">Terapkan</button>
+            <button class="btn-random" onclick="acakWarna()">Acak Warna</button>
+
+        </div>
+
+        <div class="display-area">
+            <div>Skor Saat Ini:</div>
+            <div id="counter">0</div>
+        </div>
+
+        <div class="btn-container">
+            <button class="btn-add" onclick="ubahScore(1)">Tambah (+1)</button>
+            <button class="btn-remove" onclick="ubahScore(-1)">Kurang (-1)</button>
+        </div>
+
+        <button class="btn-reset" onclick="resetDefault()">Reset Ke Default</button>
+
+        <div class="footer">
+            <p>&copy; 2026 2472055 - Hendika Putra</p>
+        </div>
+
+    </div>
+
+    <script>
+        let score = 0;
+        function terapkanWarna(){
+            const r =
+                document.getElementById("r").value || 0;
+            const g =
+                document.getElementById("g").value || 0;
+            const b =
+                document.getElementById("b").value || 0;
+            document.body.style.backgroundColor =
+                `rgb(${r}, ${g}, ${b})`;
+        }
+
+        function acakWarna(){
+            const r =
+                Math.floor(Math.random() * 256);
+            const g =
+                Math.floor(Math.random() * 256);
+            const b =
+                Math.floor(Math.random() * 256);
+            document.getElementById("r").value = r;
+            document.getElementById("g").value = g;
+            document.getElementById("b").value = b;
+            document.body.style.backgroundColor =
+                `rgb(${r}, ${g}, ${b})`;
+        }
+
+        function ubahScore(nilai){
+            score += nilai;
+            document.getElementById("counter").textContent =
+                score;
+        }
+
+        function resetDefault(){
+            document.body.style.backgroundColor =
+                "white";
+            document.getElementById("r").value = "";
+            document.getElementById("g").value = "";
+            document.getElementById("b").value = "";
+            score = 0;
+            document.getElementById("counter").textContent =
+                score;
+        }
+    </script>
+</body>
+</html>

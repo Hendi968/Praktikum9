@@ -1,0 +1,157 @@
+<!-- 2472055 - Hendika Putra -->
+
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game - 2472055</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Georgia, serif;
+        }
+
+        body{
+            background-color: white;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container{
+            width: 700px;
+            height: 520px;
+            border: 2px solid #4da3ff;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .score{
+            font-size: 35px;
+            font-weight: bold;
+            margin-bottom: 40px;
+        }
+
+        .battle-area{
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .battle-area img{
+            width: 130px;
+            height: 190px;
+            object-fit: contain;
+        }
+
+        .button-area{
+            margin-top: 30px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .button-area button{
+            width: 50px;
+            height: 50px;
+            border: 1px solid gray;
+            border-radius: 5px;
+            background-color: white;
+            cursor: pointer;
+            font-size: 25px;
+        }
+
+        .result{
+            margin-top: 20px;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="battle-area">
+            <img id="playerImage" src="rock.png">
+            <div class="score">
+                <span id="playerScore">0</span>-<span id="botScore">0</span>
+            </div>
+            <img id="botImage" src="rock.png">
+        </div>
+
+        <div class="button-area">
+            <button onclick="play('batu')">🪨</button>
+            <button onclick="play('kertas')">📄</button>
+            <button onclick="play('gunting')">✂️</button>
+        </div>
+        <div class="result" id="result">DRAW!</div>
+    </div>
+
+    <script>
+        let playerScore = 0;
+        let botScore = 0;
+
+        function play(playerChoice){
+            const pilihan = ["batu", "kertas", "gunting"];
+            const randomIndex =
+                Math.floor(Math.random() * 3);
+            const botChoice =
+                pilihan[randomIndex];
+            ubahGambar("playerImage", playerChoice);
+            ubahGambar("botImage", botChoice);
+
+            let hasil = "";
+            if(playerChoice === botChoice){
+                hasil = "DRAW!";
+            }
+
+            else if(
+                (playerChoice === "batu" && botChoice === "gunting") ||
+                (playerChoice === "kertas" && botChoice === "batu") ||
+                (playerChoice === "gunting" && botChoice === "kertas")
+
+            ){
+                hasil = "PLAYER WIN!";
+                playerScore++;
+            }
+
+            else{
+                hasil = "BOT WIN!";
+                botScore++;
+            }
+
+            document.getElementById("result").textContent =
+                hasil;
+            document.getElementById("playerScore").textContent =
+                playerScore;
+            document.getElementById("botScore").textContent =
+                botScore;
+
+        }
+
+        function ubahGambar(id, pilihan){
+            if(pilihan === "batu"){
+                document.getElementById(id).src =
+                    "rock.png";
+            }
+
+            else if(pilihan === "kertas"){
+                document.getElementById(id).src =
+                    "paper.png";
+            }
+
+            else{
+                document.getElementById(id).src =
+                    "scissor.png";
+            }
+        }
+
+    </script>
+</body>
+</html>
